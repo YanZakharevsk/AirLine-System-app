@@ -15,7 +15,7 @@ public class AirportDAOImpl implements AirportDAO {
     }
 
     public Airport findByName(String name){
-        return HibernateUtil.getSessionFactory().openSession().createQuery("from Airport where name = :nameair", Airport.class).setParameter("nameair", name).getSingleResult();
+        return HibernateUtil.getSessionFactory().openSession().createQuery("from Airport where name = :nameair", Airport.class).setMaxResults(1).setParameter("nameair", name).getSingleResult();
     }
 
     @Override
